@@ -5,3 +5,66 @@ This program will help users to track their car maintenance records. It will all
 9/22/2026
 """
 print("Welcome to the Car Maintenance Tracker!")
+print("This program will help track your car maintenance records.")
+print("You can add, view, and delete maintenance records for your cars.")
+
+print("Please enter the make, model, year and mileage of your car to start tracking its maintenance records.")
+
+# Car Details Dictionary
+car_details = {}
+for i in range(3):
+    print('Please enter your car make:')
+    while True:        
+        try:
+            make = input().strip()
+            if not make  or len(make) == 0:
+                print("Invalid input. Please enter a valid car make.")
+                continue            
+            car_details['make'] = make
+            break
+        except:
+            print("Invalid input. Please enter a valid car make.")
+    
+    print('Please enter your car model:')
+    while True:
+        try:
+            model = input().strip()
+            if not model or len(model) == 0:
+                print("Invalid input. Please enter a valid car model.")
+                continue
+            car_details['model'] = model
+            break
+        except:
+            print("Invalid input. Please enter a valid car model.")
+    
+    
+
+    print('Please enter your car year:')
+    while True:
+        try:
+            year = input().strip()
+            if not year or len(year) == 0 or not year.isdigit() or int(year) < 1886 or int(year) > 2026:
+                print("Invalid input. Please enter a valid car year.")
+                continue
+            car_details['year'] = year
+            break
+        except:
+            print("Invalid input. Please enter a valid car year.")
+    
+
+    print('Please enter your car mileage:')
+    while True:
+        try:
+            mileage = input().strip()
+            if not mileage or len(mileage) == 0 or not mileage.isdigit():
+                print("Invalid input. Please enter a valid car mileage.")
+                continue
+            car_details['mileage'] = mileage
+            break
+        except:
+            print("Invalid input. Please enter a valid car mileage.")
+    print(f"Car details added: {car_details}")
+    break
+
+
+
