@@ -1,0 +1,7 @@
+"""
+Car Maintainance Tracker
+Rohullah Assadzay
+This program will help users to track their car maintenance records. It will allow users to add, view, and delete maintenance records for their cars. The program will store the records in a dictionary for future reference.
+9/22/2026
+"""
+print("Welcome to the Car Maintenance Tracker!")
