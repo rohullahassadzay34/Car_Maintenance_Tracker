@@ -68,3 +68,72 @@ for i in range(3):
 
 
 
+# add a maintenance record function
+def add_maintenance_record():
+    """
+    This function will allow users to add a maintenance record for their car.
+    It will prompt the user to enter the date, type of maintenance, and cost of the maintenance.
+    The function will store the record in a dictionary for future reference.
+    """
+    maintenance_record = {}
+    print("Please enter the date of the maintenance (MM/DD/YYYY):")
+    while True:
+        try:
+            date = input().strip()
+            if not date or len(date) == 0:
+                print("Invalid input. Please enter a valid date.")
+                continue
+            maintenance_record['date'] = date
+            break
+        except:
+            print("Invalid input. Please enter a valid date.")
+    
+    print("Please enter the type of maintenance:")
+    while True:
+        try:
+            maintenance_type = input().strip()
+            if not maintenance_type or len(maintenance_type) == 0:
+                print("Invalid input. Please enter a valid type of maintenance.")
+                continue
+            maintenance_record['type'] = maintenance_type
+            break
+        except:
+            print("Invalid input. Please enter a valid type of maintenance.")
+    
+    print("Please enter the cost of the maintenance:")
+    while True:
+        try:
+            cost = input().strip()
+            if not cost or len(cost) == 0 or not cost.replace('.', '', 1).isdigit():
+                print("Invalid input. Please enter a valid cost.")
+                continue
+            maintenance_record['cost'] = cost
+            break
+        except:
+            print("Invalid input. Please enter a valid cost.")
+    
+    return maintenance_record
+
+
+# Main menu
+while True:
+    print("Please select what you want to do:")
+    print("1. Add a maintenance record")
+    print("2. to view maintenance records")
+
+
+    choice = input()
+
+    if choice == "1":
+        maintenance_record = add_maintenance_record()
+    elif choice == "2":
+       
+        print(f"Maintenance record added: {maintenance_record}")
+        
+    
+
+
+
+
+
+
