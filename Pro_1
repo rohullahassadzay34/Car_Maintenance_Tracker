@@ -114,24 +114,37 @@ def add_maintenance_record():
     
     return maintenance_record
 
+# view maintenance records function
+def view_maintenance_records(maintenance_record):
+    """
+    This function will allow users to view their maintenance records for their car.
+    It will display the date, type of maintenance, and cost of the maintenance.
+    """
+    print("Maintenance Records:")
+    print(f"Date: {maintenance_record['date']}")
+    print(f"Type: {maintenance_record['type']}")
+    print(f"Cost: {maintenance_record['cost']}")
+
 
 # Main menu
 while True:
     print("Please select what you want to do:")
-    print("1. Add a maintenance record")
-    print("2. to view maintenance records")
+    print("1. View car details")
+    print("2. Add a maintenance record")
+    print("3. View maintenance records")
+    print()
 
 
     choice = input()
 
     if choice == "1":
-        maintenance_record = add_maintenance_record()
+        print(f"Car details: {car_details}")
     elif choice == "2":
-       
-        print(f"Maintenance record added: {maintenance_record}")
-        
-    
-
+        maintenance_record = add_maintenance_record()
+    elif choice == "3": 
+        view_maintenance_records(maintenance_record)
+    else:
+        print("Invalid choice. Please select a valid option.")
 
 
 
