@@ -69,12 +69,14 @@ for i in range(3):
 
 
 # add a maintenance record function
+list_of_maintenance_history = []
 def add_maintenance_record():
     """
     This function will allow users to add a maintenance record for their car.
     It will prompt the user to enter the date, type of maintenance, and cost of the maintenance.
     The function will store the record in a dictionary for future reference.
     """
+    
     maintenance_record = {}
     print("Please enter the date of the maintenance (MM/DD/YYYY):")
     while True:
@@ -112,18 +114,23 @@ def add_maintenance_record():
         except:
             print("Invalid input. Please enter a valid cost.")
     
+    list_of_maintenance_history.append(maintenance_record)
     return maintenance_record
 
-# view maintenance records function
-def view_maintenance_records(maintenance_record):
+# view history of maintenance records function
+def view_history_of_maintenance_records(list_of_maintenance_history):
     """
-    This function will allow users to view their maintenance records for their car.
-    It will display the date, type of maintenance, and cost of the maintenance.
+    This function will allow users to view the history of maintenance records for their car.
+    It will display the date, type of maintenance, and cost of the maintenance for each record.
     """
-    print("Maintenance Records:")
-    print(f"Date: {maintenance_record['date']}")
-    print(f"Type: {maintenance_record['type']}")
-    print(f"Cost: {maintenance_record['cost']}")
+    print("Maintenance History:")
+    for record in list_of_maintenance_history:
+        print(f"Date: {record['date']}")
+        print(f"Type: {record['type']}")
+        print(f"Cost: {record['cost']}")
+        print()
+
+
 
 
 # Main menu
@@ -131,7 +138,8 @@ while True:
     print("Please select what you want to do:")
     print("1. View car details")
     print("2. Add a maintenance record")
-    print("3. View maintenance records")
+    
+    print("3. View maintenance history")
     print()
 
 
@@ -141,8 +149,9 @@ while True:
         print(f"Car details: {car_details}")
     elif choice == "2":
         maintenance_record = add_maintenance_record()
-    elif choice == "3": 
-        view_maintenance_records(maintenance_record)
+
+    elif choice == "3":
+        view_history_of_maintenance_records(list_of_maintenance_history)
     else:
         print("Invalid choice. Please select a valid option.")
 
