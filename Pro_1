@@ -125,12 +125,26 @@ def view_history_of_maintenance_records(list_of_maintenance_history):
     """
     print("Maintenance History:")
     for record in list_of_maintenance_history:
-        print(f"Date: {record['date']}")
-        print(f"Type: {record['type']}")
-        print(f"Cost: {record['cost']}")
+        print("----------------------------")
+        print(f"{list_of_maintenance_history.index(record) + 1}. Date: {record['date']}")
+        print(f"   Type: {record['type']}")
+        print(f"   Cost: {record['cost']}")
         print()
+        
+# This function will calculate the total cost of maintenance records for the car.
+def calculate_total_cost(list_of_maintenance_history):
+    total_cost = 0
+    for record in list_of_maintenance_history:
+        total_cost += float(record['cost'])
+    return total_cost
 
 
+# This function will look up maintenance records by date and return the record if found.
+def lookup_maintenance_record_by_date(date):
+    for record in list_of_maintenance_history:
+        if record['date'] == date:
+            return record
+    return None
 
 
 # Main menu
@@ -140,6 +154,8 @@ while True:
     print("2. Add a maintenance record")
     
     print("3. View maintenance history")
+    print("4. Total cost of maintenance records")
+    print("5. Lookup maintenance record by date")
     print()
 
 
@@ -152,6 +168,20 @@ while True:
 
     elif choice == "3":
         view_history_of_maintenance_records(list_of_maintenance_history)
+    elif choice == "4":
+        total_cost = calculate_total_cost(list_of_maintenance_history)
+        print(f"Total cost of maintenance records: ${total_cost:.2f}")
+    elif choice == "5":
+        print("Please enter the date of the maintenance record you want to lookup:")
+        date = input().strip()
+        record = lookup_maintenance_record_by_date(date)
+        if record:
+            print("Maintenance record found:")
+            print(f"Date: {record['date']}")
+            print(f"Type: {record['type']}")
+            print(f"Cost: {record['cost']}")
+        else:
+            print("Maintenance record not found.")
     else:
         print("Invalid choice. Please select a valid option.")
 
