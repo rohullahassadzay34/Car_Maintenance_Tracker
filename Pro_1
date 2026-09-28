@@ -1,12 +1,12 @@
 """
 Car Maintainance Tracker
 Rohullah Assadzay
-This program will help users to track their car maintenance records. It will allow users to add, view, and delete maintenance records for their cars. The program will store the records in a dictionary for future reference.
+This program will help users to track their car maintenance records. It will allow users to add, view, and lookup maintenance records for their cars. The program will store the records in a dictionary for future reference.
 9/22/2026
 """
 print("Welcome to the Car Maintenance Tracker!")
 print("This program will help track your car maintenance records.")
-print("You can add, view, and delete maintenance records for your cars.")
+print("You can add, view, and lookup maintenance records for your cars.")
 
 print("Please enter the make, model, year and mileage of your car to start tracking its maintenance records.")
 
@@ -184,8 +184,3 @@ while True:
             print("Maintenance record not found.")
     else:
         print("Invalid choice. Please select a valid option.")
-
-
-
-
-
