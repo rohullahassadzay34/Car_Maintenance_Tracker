@@ -1,15 +1,25 @@
 from car import Car
+from datetime import datetime
 class MaintenanceRecords:
     def __init__(self):
         self.records = []
 
-    def add_records(self, maintance_type, date, milleage, cost: int):
+    def add_record(self, maintance_type: str, date: str, milleage: int, cost: int | float):
+
         if not isinstance(maintance_type, str) or not maintance_type:
             raise ValueError("Maintenance type must be a non-empty string.")
-        if not isinstance(date, str) or not date:
-            raise ValueError("Date must be a non-empty string.")
+        
+        if  isinstance(date, str):
+            try:
+                datetime.strptime(date, "%Y-%m-%d")
+            except ValueError as e:                
+                raise ValueError("Date must be valid and follow YYYY-MM-DD format.")
+        else: 
+            raise ValueError
+           
         if not isinstance(milleage, int) or milleage < 0:
             raise ValueError("Mileage must be a non-negative integer.")
+        
         if not isinstance(cost, (int, float)) or cost < 0:
             raise ValueError("Cost must be a non-negative number.")
 
@@ -20,3 +30,30 @@ class MaintenanceRecords:
             "cost": cost
         }
         self.records.append(record)
+
+
+    def calculate_cost(self):
+        total_cost = 0
+        for record in self.records:
+            total_cost += record['cost']
+        return total_cost
+
+    def get_records(self, maintance_type: str, date: str):
+
+        if not isinstance(maintance_type, str) or not maintance_type:
+            raise ValueError("Maintenance type must be a non-empty string.")
+
+        if  isinstance(date, str):
+            try:
+                datetime.strptime(date, "%Y-%m-%d")
+            except ValueError as e:                
+                raise ValueError("Date must be valid and follow YYYY-MM-DD format.")
+        else: 
+            raise ValueError
+
+        for record in self.records:
+            if record['date'] == date and record['maintance_type'] == maintance_type:
+                return record
+        
+        
+
