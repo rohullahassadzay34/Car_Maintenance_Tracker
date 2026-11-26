@@ -38,9 +38,9 @@ class MaintenanceRecords:
             total_cost += record['cost']
         return total_cost
 
-    def get_records(self, maintance_type: str, date: str):
+    def search_records(self, maintenance_type: str, date: str):
 
-        if not isinstance(maintance_type, str) or not maintance_type:
+        if not isinstance(maintenance_type, str) or not maintenance_type:
             raise ValueError("Maintenance type must be a non-empty string.")
 
         if  isinstance(date, str):
@@ -50,10 +50,17 @@ class MaintenanceRecords:
                 raise ValueError("Date must be valid and follow YYYY-MM-DD format.")
         else: 
             raise ValueError
+        
+        matched_records = []
+        for record in self.records:    
+            if record['date'] == date and record['maintenance_type'] == maintenance_type:               
+                matched_records.append(record)
 
-        for record in self.records:
-            if record['date'] == date and record['maintance_type'] == maintance_type:
-                return record
+        return matched_records
+
+    def get_records(self):
+        return self.records
+        
         
         
 
