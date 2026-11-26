@@ -60,7 +60,26 @@ class MaintenanceRecords:
 
     def get_records(self):
         return self.records
-        
-        
+
+
+    def delete_record(self, index: int):
+        if not isinstance(index, int) or index < 0:
+            raise ValueError ("Index must be a non-negative integer.")
+        try:
+            return self.records.pop(index)
+        except IndexError:
+            raise IndexError ("Index out of range. No record exists at the provided index.") 
+
+    def get_latest_record(self, maintenance_type: str):
+        if not isinstance(maintenance_type, str) or not maintenance_type:
+            raise ValueError("Maintenance type must be a non-empty string.")
+
+        latest_record = None
+        for record in self.records:
+            if record['maintenance_type'] == maintenance_type:
+                if latest_record is None or record['date'] > latest_record['date']:
+                    latest_record = record
+
+        return latest_record
         
 
