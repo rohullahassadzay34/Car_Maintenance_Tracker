@@ -37,6 +37,7 @@ class MaintenanceRecords:
         for record in self.records:
             total_cost += record['cost']
         return total_cost
+    
 
     def search_records(self, maintenance_type: str, date: str):
 
@@ -57,6 +58,7 @@ class MaintenanceRecords:
                 matched_records.append(record)
 
         return matched_records
+    
 
     def get_records(self):
         return self.records
@@ -69,6 +71,7 @@ class MaintenanceRecords:
             return self.records.pop(index)
         except IndexError:
             raise IndexError ("Index out of range. No record exists at the provided index.") 
+        
 
     def get_latest_record(self, maintenance_type: str):
         if not isinstance(maintenance_type, str) or not maintenance_type:
@@ -81,5 +84,46 @@ class MaintenanceRecords:
                     latest_record = record
 
         return latest_record
+
+
+    def is_oil_change_due(self, current_mileage: int):
+        latest_record = self.get_latest_record("Oil change")       
+        
+        if latest_record:  
+            today = datetime.now().date()
+            service_date = datetime.strptime(latest_record['date'], "%Y-%m-%d").date()
+            days_passed = (today - service_date).days           
+            if isinstance(current_mileage, int) and current_mileage >= latest_record['mileage']: 
+               return (current_mileage - latest_record['mileage']) >= 3000 or (days_passed >= 90)                  
+            else:
+                raise ValueError ("Current mileage must be an integer and cannot be lower than the last service mileage.")
+        else:
+            return None
+
+
+    def is_tire_rotation_due(self, current_mileage: int):
+        latest_record = self.get_latest_record("Tire rotation")       
+        
+        if latest_record:                  
+            if isinstance(current_mileage, int) and current_mileage >= latest_record['mileage']: 
+               return (current_mileage - latest_record['mileage']) >= 5000                  
+            else:
+                raise ValueError ("Current mileage must be an integer and cannot be lower than the last service mileage.")
+        else:
+            return None
+
+
+    def is_tire_change_due(self, current_mileage: int):
+        latest_record = self.get_latest_record("Tire change")       
+        
+        if latest_record:                  
+            if isinstance(current_mileage, int) and current_mileage >= latest_record['mileage']: 
+               return (current_mileage - latest_record['mileage']) >= 25000                  
+            else:
+                raise ValueError ("Current mileage must be an integer and cannot be lower than the last service mileage.")
+        else:
+            return None
+        
+
         
 
