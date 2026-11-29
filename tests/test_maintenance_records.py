@@ -1,5 +1,6 @@
 from maintenance_records import MaintenanceRecords
 import pytest
+from datetime import datetime
 def test_add_record():
     test = MaintenanceRecords()
     test.add_record('Oil change', '2026-11-20', 120000, 50)
@@ -46,4 +47,10 @@ def test_search_records():
     assert matched_records[0]['cost'] == 50
 
 
-
+def test_is_oil_change_due():
+    test_7 = MaintenanceRecords()
+    today = datetime.now().strftime("%Y-%m-%d")
+    test_7.add_record('Oil change', today, 120000, 50)
+    test_7.add_record('Tire change', '2026-11-20', 120100, 100)
+    assert test_7.is_oil_change_due(125000) == True
+    assert test_7.is_oil_change_due(122000) == False
