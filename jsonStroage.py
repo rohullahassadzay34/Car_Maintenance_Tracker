@@ -10,10 +10,27 @@ def save_data(car: Car, maintenance_records: MaintenanceRecords):
     with open("data.json", "w") as file:
         json.dump(data, file, indent=4)
 
+
+
+def load_data():
+    try:    
+        with open("data.json", "r") as file:
+            data = json.load(file)
+            car = Car(**data["car"])
+            maintenance = MaintenanceRecords()
+            for records in data['maintenance_records']:
+                maintenance.add_record(records['maintenance_type'], records['date'], records['mileage'], records['cost'])
+    except FileNotFoundError:
+        return None, MaintenanceRecords()
+    except json.JSONDecodeError:
+        raise ValueError("Data file is corrupted or not in valid JSON format.")
+    return car, maintenance
+
 if __name__ == "__main__":
-    car = Car("Toyota", "Camry", 2017, 125000, "2.5L")
+    car, maintenance = load_data()
 
-    maintenance = MaintenanceRecords()
-    maintenance.add_record("Oil change", "2026-11-20", 120000, 50)
+    print(car.to_dict())
+    print(maintenance.get_records())
+    
 
-    save_data(car, maintenance)
+

@@ -123,7 +123,3 @@ class MaintenanceRecords:
                 raise ValueError ("Current mileage must be an integer and cannot be lower than the last service mileage.")
         else:
             return None
-        
-
-        
-
