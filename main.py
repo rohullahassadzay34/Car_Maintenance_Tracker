@@ -44,6 +44,39 @@ def menu():
     print("11. Save and Exit")
 
 
+def view_car_info(car: Car):
+    print("===== CAR INFORMATION =====")
+    print(f"Make: {car.make}")
+    print(f"Model: {car.model}")
+    print(f"Year: {car.year}")
+    print(f"Mileage: {car.mileage}")
+    print(f"Engine Type: {car.engine_type}")
+
+def update_mileage(car: Car):
+    print(f"Current mileage: {car.mileage}")
+    while True:
+        try:
+            new_mileage = int(input("Please enter the new mileage: "))
+            if new_mileage < car.mileage:
+                print("New mileage cannot be less than current mileage. Please try again.")
+            else:
+                car.mileage = new_mileage
+                print(f"Mileage updated to {car.mileage}.")
+                break
+        except ValueError:
+            print("Invalid input. Please enter a valid integer for mileage.")
+def add_maintenance_record(car: Car, maintenance: MaintenanceRecords):
+    print("===== ADD MAINTENANCE RECORD =====")
+    maintance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ")
+    date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
+    mileage = int(input("Please enter the mileage at the time of maintenance: "))
+    cost = float(input("Please enter the cost of maintenance: "))
+    try:
+        maintenance.add_record(maintance_type, date, mileage, cost)
+        print("Maintenance record added successfully.")
+    except ValueError as e:
+        print(f"Error: {e}. Please try again.")
+
 def main():
     car, maintenance = load_data()
     if car is None:
@@ -55,7 +88,13 @@ def main():
     while True:
         menu()
         choice = input("Please select an option (1-11): ")
-        if choice == 11:
+        if choice == '1':
+            view_car_info(car)
+        elif choice == '2':
+            update_mileage(car)
+        elif choice == '3':
+            add_maintenance_record(car, maintenance)
+        elif choice == '11':
             save_data(car, maintenance)
             break
         else:
