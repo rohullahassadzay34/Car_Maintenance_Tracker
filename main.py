@@ -29,5 +29,36 @@ def create_car():
             print(f"Error: {e}. Please try again.")
 
 
+def menu():
+    print("\n===== CAR MAINTENANCE TRACKER =====")
+    print("1. View Car Information")
+    print("2. Update Current Mileage")
+    print("3. Add Maintenance Record")
+    print("4. View Maintenance Records")
+    print("5. Lookup Maintenance Record")
+    print("6. Delete Maintenance Record")
+    print("7. Calculate Total Maintenance Cost")
+    print("8. Check if Oil Change is Due")
+    print("9. Check if Tire Rotation is Due")
+    print("10. Check if Tire Replacement is Due")
+    print("11. Save and Exit")
+
+
+def main():
+    car, maintenance = load_data()
+    if car is None:
+        car = create_car()
+        save_data(car, maintenance)
+    else:
+        print(f"Your Car {car.make} {car.model} info has been loaded")
+
+    while True:
+        menu()
+        choice = input("Please select an option (1-11): ")
+        if choice == 11:
+            save_data(car, maintenance)
+            break
+        else:
+            print('Feature not implemented yet')
 
 
