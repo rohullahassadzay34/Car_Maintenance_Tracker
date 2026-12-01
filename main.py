@@ -110,6 +110,9 @@ def lookup_maintenance_record(maintenance: MaintenanceRecords):
         print("No matching records found.")
 
 def delete_maintenance_record(maintenance: MaintenanceRecords):
+    if not maintenance.get_records():
+        print("No maintenance records to delete.")
+        return
     view_maintenance_records(maintenance)
     index = int(input("Please enter the index of the record you would like to delete: "))
     index -= 1  # Adjust for zero-based index
@@ -117,6 +120,36 @@ def delete_maintenance_record(maintenance: MaintenanceRecords):
     print(f"Deleted record: {deleted_record['maintenance_type']} on {deleted_record['date']} with mileage {deleted_record['mileage']} and cost ${deleted_record['cost']:.2f}")
 
     
+def calculate_total_cost(maintenance: MaintenanceRecords):
+    total_cost = maintenance.calculate_cost()    
+    print(f"Total maintenance cost: ${total_cost:.2f}")
+
+def check_oil_change_due(car: Car, maintenance: MaintenanceRecords):
+    result = maintenance.is_oil_change_due(car.mileage)
+    if result is None:
+        print("No oil change records found.")   
+    elif result:
+        print("Oil change is due.")
+    else:
+        print("Oil change is not due.")
+
+def check_tire_rotation_due(car: Car, maintenance: MaintenanceRecords,):
+    result = maintenance.is_tire_rotation_due(car.mileage)
+    if result is None:
+        print("No tire rotation records found.")   
+    elif result:
+        print("Tire rotation is due.")
+    else:
+        print("Tire rotation is not due.")
+
+def check_tire_replacement_due(car: Car, maintenance: MaintenanceRecords):
+    result = maintenance.is_tire_change_due(car.mileage)
+    if result is None:
+        print("No tire replacement records found.")   
+    elif result:
+        print("Tire replacement is due.")
+    else:
+        print("Tire replacement is not due.")
 
 
 
@@ -137,16 +170,24 @@ def main():
             update_mileage(car)
         elif choice == '3':
             add_maintenance_record(car, maintenance)
-        elif choice == '11':
+        elif choice == '4':
             save_data(car, maintenance)
             break
-        elif choice == '4':
-            view_maintenance_records(maintenance)
         elif choice == '5':
-            lookup_maintenance_record(maintenance)
+            view_maintenance_records(maintenance)
         elif choice == '6':
+            lookup_maintenance_record(maintenance)
+        elif choice == '7':
             delete_maintenance_record(maintenance)
+        elif choice == '8':
+            calculate_total_cost(maintenance)
+        elif choice == '9':
+            check_oil_change_due(car, maintenance)
+        elif choice == '10':
+            check_tire_rotation_due(car, maintenance)
+        elif choice == '11':
+            check_tire_replacement_due(car, maintenance)
         else:
-            print('Feature not implemented yet')
+            print('Invalid choice. Please select a valid option (1-11).')
 
 
