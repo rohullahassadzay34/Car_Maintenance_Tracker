@@ -26,11 +26,7 @@ def load_data():
         raise ValueError("Data file is corrupted or not in valid JSON format.")
     return car, maintenance
 
-if __name__ == "__main__":
-    car, maintenance = load_data()
 
-    print(car.to_dict())
-    print(maintenance.get_records())
     
 
 

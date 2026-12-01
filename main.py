@@ -54,7 +54,7 @@ def update_mileage(car: Car):
 def add_maintenance_record(car: Car, maintenance: MaintenanceRecords):
     print("===== ADD MAINTENANCE RECORD =====")
     try:
-        maintenance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ")
+        maintenance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ").strip().capitalize()
         date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
 
         mileage = int(input("Please enter the mileage at the time of maintenance: "))
@@ -84,18 +84,22 @@ def view_maintenance_records(maintenance: MaintenanceRecords):
 
 
 def lookup_maintenance_record(maintenance: MaintenanceRecords):
-    maintenance_type = input("Please enter the maintenance type you would like to look up!").strip().capitalize()
-    date = input("Please enter the date in the format of (%Y-%m-%d)")
-    looked_up_record = maintenance.search_records(maintenance_type, date)
-    print("Matching records found:")
-    if looked_up_record:
-        for record in looked_up_record:            
-            print(f'Maintenance Type: {record["maintenance_type"]}')
-            print(f'Date: {record["date"]}')
-            print(f'Mileage: {record["mileage"]}')
-            print(f'Cost: ${record["cost"]:.2f}')               
-    else:
-        print("No matching records found.")
+    try:
+        maintenance_type = input("Please enter the maintenance type you would like to look up!").strip().capitalize()
+        date = input("Please enter the date in the format of (%Y-%m-%d)")
+    
+        looked_up_record = maintenance.search_records(maintenance_type, date)
+        print("Matching records found:")
+        if looked_up_record:
+            for record in looked_up_record:            
+                print(f'Maintenance Type: {record["maintenance_type"]}')
+                print(f'Date: {record["date"]}')
+                print(f'Mileage: {record["mileage"]}')
+                print(f'Cost: ${record["cost"]:.2f}')               
+        else:
+            print("No matching records found.")
+    except ValueError as e:
+        print(f"Error: {e}. Please try again.")
 
 
 def delete_maintenance_record(maintenance: MaintenanceRecords):
