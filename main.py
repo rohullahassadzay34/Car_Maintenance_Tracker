@@ -4,11 +4,6 @@ Rohullah Assadzay
 This program will help users to track their car maintenance records. It will allow users to add, view, and lookup maintenance records for their cars. The program will store the records in a dictionary for future reference.
 9/22/2026
 """
-print("Welcome to the Car Maintenance Tracker!")
-print("This program will help track your car maintenance records.")
-print("You can add, view, and lookup maintenance records for your cars.")
-
-print("Please enter the make, model, year and mileage of your car to start tracking its maintenance records.")
 
 from maintenance_records import MaintenanceRecords
 from car import Car
@@ -29,19 +24,7 @@ def create_car():
             print(f"Error: {e}. Please try again.")
 
 
-def menu():
-    print("\n===== CAR MAINTENANCE TRACKER =====")
-    print("1. View Car Information")
-    print("2. Update Current Mileage")
-    print("3. Add Maintenance Record")
-    print("4. View Maintenance Records")
-    print("5. Lookup Maintenance Record")
-    print("6. Delete Maintenance Record")
-    print("7. Calculate Total Maintenance Cost")
-    print("8. Check if Oil Change is Due")
-    print("9. Check if Tire Rotation is Due")
-    print("10. Check if Tire Replacement is Due")
-    print("11. Save and Exit")
+
 
 
 def view_car_info(car: Car):
@@ -71,11 +54,15 @@ def update_mileage(car: Car):
 def add_maintenance_record(car: Car, maintenance: MaintenanceRecords):
     print("===== ADD MAINTENANCE RECORD =====")
     try:
-        maintance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ")
+        maintenance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ")
         date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
+
         mileage = int(input("Please enter the mileage at the time of maintenance: "))
+        if mileage > car.mileage:
+            raise ValueError("Maintenance mileage cannot be greater than current car mileage.")
+        
         cost = float(input("Please enter the cost of maintenance: "))
-        maintenance.add_record(maintance_type, date, mileage, cost)
+        maintenance.add_record(maintenance_type, date, mileage, cost)
         print("Maintenance record added successfully.")
     except ValueError as e:
         print(f"Error: {e}. Please try again.")
@@ -97,28 +84,33 @@ def view_maintenance_records(maintenance: MaintenanceRecords):
 
 
 def lookup_maintenance_record(maintenance: MaintenanceRecords):
-    maintenance_type = input("Please enter the maintenance type you would like to look up!")
+    maintenance_type = input("Please enter the maintenance type you would like to look up!").strip().capitalize()
     date = input("Please enter the date in the format of (%Y-%m-%d)")
     looked_up_record = maintenance.search_records(maintenance_type, date)
+    print("Matching records found:")
     if looked_up_record:
-        print("Matching records found:")
-        print(f'Maintenance Type: {looked_up_record[0]["maintenance_type"]}')
-        print(f'Date: {looked_up_record[0]["date"]}')
-        print(f'Mileage: {looked_up_record[0]["mileage"]}')
-        print(f'Cost: ${looked_up_record[0]["cost"]:.2f}')        
+        for record in looked_up_record:            
+            print(f'Maintenance Type: {record["maintenance_type"]}')
+            print(f'Date: {record["date"]}')
+            print(f'Mileage: {record["mileage"]}')
+            print(f'Cost: ${record["cost"]:.2f}')               
     else:
         print("No matching records found.")
+
 
 def delete_maintenance_record(maintenance: MaintenanceRecords):
     if not maintenance.get_records():
         print("No maintenance records to delete.")
         return
     view_maintenance_records(maintenance)
-    index = int(input("Please enter the index of the record you would like to delete: "))
-    index -= 1  # Adjust for zero-based index
-    deleted_record = maintenance.delete_record(index)
-    print(f"Deleted record: {deleted_record['maintenance_type']} on {deleted_record['date']} with mileage {deleted_record['mileage']} and cost ${deleted_record['cost']:.2f}")
-
+    try:
+        index = int(input("Please enter the index of the record you would like to delete: "))
+        index -= 1  # Adjust for zero-based index
+        deleted_record = maintenance.delete_record(index)
+        print(f"Deleted record: {deleted_record['maintenance_type']} on {deleted_record['date']} with mileage {deleted_record['mileage']} and cost ${deleted_record['cost']:.2f}")
+    except (ValueError, IndexError):
+        print("Invalid input. Please enter a valid integer for the index.")
+    
     
 def calculate_total_cost(maintenance: MaintenanceRecords):
     total_cost = maintenance.calculate_cost()    
@@ -151,6 +143,20 @@ def check_tire_replacement_due(car: Car, maintenance: MaintenanceRecords):
     else:
         print("Tire replacement is not due.")
 
+
+def menu():
+    print("\n===== CAR MAINTENANCE TRACKER =====")
+    print("1. View Car Information")
+    print("2. Update Current Mileage")
+    print("3. Add Maintenance Record")
+    print("4. Save and Exit")
+    print("5. View Maintenance Records")
+    print("6. Lookup Maintenance Record")
+    print("7. Delete Maintenance Record")
+    print("8. Calculate Total Maintenance Cost")
+    print("9. Check if Oil Change is Due")
+    print("10. Check if Tire Rotation is Due")
+    print("11. Check if Tire Replacement is Due")
 
 
 def main():
@@ -190,4 +196,7 @@ def main():
         else:
             print('Invalid choice. Please select a valid option (1-11).')
 
+
+if __name__ == "__main__":
+    main()
 
