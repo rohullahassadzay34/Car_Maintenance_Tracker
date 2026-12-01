@@ -52,6 +52,7 @@ def view_car_info(car: Car):
     print(f"Mileage: {car.mileage}")
     print(f"Engine Type: {car.engine_type}")
 
+
 def update_mileage(car: Car):
     print(f"Current mileage: {car.mileage}")
     while True:
@@ -65,17 +66,59 @@ def update_mileage(car: Car):
                 break
         except ValueError:
             print("Invalid input. Please enter a valid integer for mileage.")
+
+
 def add_maintenance_record(car: Car, maintenance: MaintenanceRecords):
     print("===== ADD MAINTENANCE RECORD =====")
-    maintance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ")
-    date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
-    mileage = int(input("Please enter the mileage at the time of maintenance: "))
-    cost = float(input("Please enter the cost of maintenance: "))
     try:
+        maintance_type = input("Please enter the maintenance type (e.g., Oil change, Tire rotation): ")
+        date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
+        mileage = int(input("Please enter the mileage at the time of maintenance: "))
+        cost = float(input("Please enter the cost of maintenance: "))
         maintenance.add_record(maintance_type, date, mileage, cost)
         print("Maintenance record added successfully.")
     except ValueError as e:
         print(f"Error: {e}. Please try again.")
+
+def view_maintenance_records(maintenance: MaintenanceRecords):
+    records = maintenance.get_records()
+    if records:
+        print("===== MAINTENANCE HISTORY =====")
+        record_num = 1
+        for record in records:
+            print(f'Record #{record_num}')
+            print(f'Maintenance Type: {record["maintenance_type"]}')
+            print(f'Date: {record["date"]}')
+            print(f'Mileage: {record["mileage"]}')
+            print(f'Cost: ${record["cost"]:.2f}')
+            record_num += 1
+    else:
+        print("No maintenance records found.")
+
+
+def lookup_maintenance_record(maintenance: MaintenanceRecords):
+    maintenance_type = input("Please enter the maintenance type you would like to look up!")
+    date = input("Please enter the date in the format of (%Y-%m-%d)")
+    looked_up_record = maintenance.search_records(maintenance_type, date)
+    if looked_up_record:
+        print("Matching records found:")
+        print(f'Maintenance Type: {looked_up_record[0]["maintenance_type"]}')
+        print(f'Date: {looked_up_record[0]["date"]}')
+        print(f'Mileage: {looked_up_record[0]["mileage"]}')
+        print(f'Cost: ${looked_up_record[0]["cost"]:.2f}')        
+    else:
+        print("No matching records found.")
+
+def delete_maintenance_record(maintenance: MaintenanceRecords):
+    view_maintenance_records(maintenance)
+    index = int(input("Please enter the index of the record you would like to delete: "))
+    index -= 1  # Adjust for zero-based index
+    deleted_record = maintenance.delete_record(index)
+    print(f"Deleted record: {deleted_record['maintenance_type']} on {deleted_record['date']} with mileage {deleted_record['mileage']} and cost ${deleted_record['cost']:.2f}")
+
+    
+
+
 
 def main():
     car, maintenance = load_data()
@@ -97,6 +140,12 @@ def main():
         elif choice == '11':
             save_data(car, maintenance)
             break
+        elif choice == '4':
+            view_maintenance_records(maintenance)
+        elif choice == '5':
+            lookup_maintenance_record(maintenance)
+        elif choice == '6':
+            delete_maintenance_record(maintenance)
         else:
             print('Feature not implemented yet')
 
