@@ -9,6 +9,8 @@ Starter Resources: Car Maintenance Tracker - Project 1
 Date: December 1, 2026
 """
 
+from datetime import datetime
+
 from maintenance_records import MaintenanceRecords
 from car import Car
 from jsonStroage import save_data, load_data
@@ -90,19 +92,26 @@ def add_maintenance_record(car: Car, maintenance: MaintenanceRecords):
             .strip()
             .capitalize()
         )
-        date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
+        while True:
+            date = input("Please enter the date of maintenance (YYYY-MM-DD): ")
 
+            try:
+                date = datetime.strptime(date, "%Y-%m-%d").strftime("%Y-%m-%d")
+                break
+            except ValueError:
+                print("Invalid date. Please use YYYY-MM-DD format.")
+            
         mileage = int(input("Please enter the mileage at the time of maintenance: "))
-        if mileage > car.mileage:
-            raise ValueError(
-                "Maintenance mileage cannot be greater than current car mileage."
-            )
-
+        
         cost = float(input("Please enter the cost of maintenance: "))
         maintenance.add_record(maintenance_type, date, mileage, cost)
+        if mileage > car.mileage:
+            car.mileage = mileage
+            print(f"Current car mileage updated to {car.mileage}.")
         print("Maintenance record added successfully.")
     except ValueError as e:
         print(f"Error: {e}. Please try again.")
+    
 
 
 """
